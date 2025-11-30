@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence xmlns="https://jakarta.ee/xml/ns/persistence"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence
+             https://jakarta.ee/xml/ns/persistence/persistence_3_0.xsd"
+             version="3.0">
+
+    <persistence-unit name="myPersistenceUnit">
+        <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
+
+        <class>org.example.entity.Employee</class>
+
+        <properties>
+
+            <!-- DB Connection -->
+            <property name="jakarta.persistence.jdbc.driver" value="com.mysql.cj.jdbc.Driver"/>
+            <property name="jakarta.persistence.jdbc.url" value="jdbc:mysql://localhost:3306/E_jpa_HazelCast"/>
+            <property name="jakarta.persistence.jdbc.user" value="root"/>
+            <property name="jakarta.persistence.jdbc.password" value="kutiya"/>
+
+            <!-- Hibernate Dialect -->
+            <!--            <property name="hibernate.dialect" value="org.hibernate.dialect.MySQLDialect"/>-->
+            <property name="hibernate.dialect" value="org.hibernate.dialect.MySQL8Dialect"/>
+
+            <!-- Schema management -->
+            <property name="hibernate.hbm2ddl.auto" value="update"/>
+
+            <!-- Logs -->
+            <property name="hibernate.show_sql" value="true"/>
+            <property name="hibernate.format_sql" value="true"/>
+
+            <!-- Hazelcast Second Level Cache -->
+            <property name="hibernate.cache.use_second_level_cache" value="true"/>
+            <property name="hibernate.cache.region.factory_class"
+                      value="com.hazelcast.hibernate.HazelcastCacheRegionFactory"/>
+            <property name="hazelcast.config" value="hazelcast.xml"/>
+
+            <!-- REQUIRED FOR QUERY CACHE -->
+            <property name="hibernate.cache.use_query_cache" value="true"/>
+
+        </properties>
+    </persistence-unit>
+</persistence>

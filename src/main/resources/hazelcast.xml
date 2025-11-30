@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<hazelcast xmlns="http://www.hazelcast.com/schema/config"
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xsi:schemaLocation="http://www.hazelcast.com/schema/config
+           http://www.hazelcast.com/schema/config/hazelcast-config-5.3.xsd">
+
+    <cluster-name>employee-cluster</cluster-name>
+
+    <network>
+        <port auto-increment="true">5701</port>
+        <join>
+            <multicast enabled="true"/>
+        </join>
+    </network>
+
+    <map name="hibernate*">
+        <backup-count>1</backup-count>
+        <eviction size="1000" max-size-policy="PER_NODE" eviction-policy="LRU"/>
+    </map>
+
+</hazelcast>
